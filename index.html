@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Kỳ 1 - Tin Học 12 (Bài 8 – Bài 14)</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .control-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .lesson-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+      color: #fff;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    }
+
+    .score-banner.show {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .score-main {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .score-sub {
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 24px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      flex: 1;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+      color: #c2410c;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .option-item.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .option-item.correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success) !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-item.wrong {
+      background: var(--danger-bg) !important;
+      border-color: var(--danger) !important;
+      color: #7f1d1d;
+    }
+
+    /* True / False Table */
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .tf-table th, .tf-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .tf-table th {
+      background: #f1f5f9;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .tf-table th:first-child {
+      text-align: left;
+    }
+
+    .tf-cell-center {
+      text-align: center !important;
+      width: 72px;
+    }
+
+    .tf-radio {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .tf-row.correct-row {
+      background-color: var(--success-bg);
+    }
+
+    .tf-row.wrong-row {
+      background-color: var(--danger-bg);
+    }
+
+    .feedback-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .feedback-tag.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-tag.err {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .bottom-bar {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.15rem; }
+      .tf-cell-center { width: 54px; padding: 8px 4px; }
+      .question-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN TẬP CUỐI KỲ 1 – TIN HỌC 12 (2026–2027)</h1>
+  <p>Hệ thống trắc nghiệm nhiều lựa chọn &amp; Đúng/Sai (Bài 8 – Bài 14)</p>
+</header>
+
+<div class="container">
+  <div class="control-panel">
+    <div class="control-row">
+      <div class="lesson-tabs" id="lessonTabs">
+        <button class="tab-btn active" data-lesson="all">Tất cả (Bài 8–14)</button>
+        <button class="tab-btn" data-lesson="8">Bài 8</button>
+        <button class="tab-btn" data-lesson="9">Bài 9</button>
+        <button class="tab-btn" data-lesson="10">Bài 10</button>
+        <button class="tab-btn" data-lesson="11">Bài 11</button>
+        <button class="tab-btn" data-lesson="12">Bài 12</button>
+        <button class="tab-btn" data-lesson="13">Bài 13</button>
+        <button class="tab-btn" data-lesson="14">Bài 14</button>
+        <button class="tab-btn" data-lesson="exam" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;">⚡ Đề thi thử (14 câu)</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <label class="mode-switch">
+        <input type="checkbox" id="instantCheck" checked />
+        <span>Chấm điểm ngay khi chọn (Chế độ luyện tập)</span>
+      </label>
+
+      <div class="action-group">
+        <button class="btn btn-outline" id="btnShuffle">🔀 Trộn câu hỏi</button>
+        <button class="btn btn-outline" id="btnReset">🔄 Làm lại</button>
+        <button class="btn btn-success" id="btnSubmit">✅ Nộp bài &amp; Xem điểm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="score-banner" id="scoreBanner">
+    <div>
+      <div class="score-main" id="scoreText">Điểm số: 0 / 0</div>
+      <div class="score-sub" id="scoreDetail">Chi tiết kết quả bài làm</div>
+    </div>
+    <button class="btn btn-outline" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Lên đầu trang</button>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="bottom-bar">
+    <button class="btn btn-success" id="btnSubmitBottom">✅ Nộp bài &amp; Xem điểm</button>
+    <button class="btn btn-outline" id="btnResetBottom">🔄 Làm lại bài này</button>
+  </div>
+</div>
+
+<script>
+const QUIZ_DATA = [
+  // ================= BÀI 8 =================
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Thẻ HTML nào được sử dụng để định dạng tiêu đề chính của một văn bản?",
+    options: ["<h1>", "<h2>", "<h3>", "<h4>"],
+    ans: 0
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Thẻ HTML nào thường được sử dụng để tạo đoạn văn bản?",
+    options: ["<div>", "<span>", "<p>", "<section>"],
+    ans: 2
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Thẻ nào trong HTML được sử dụng để xuống dòng?",
+    options: ["<span>", "<br>", "<section>", "<p>"],
+    ans: 1
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Thẻ nào trong các thẻ sau không được hỗ trợ trong HTML?",
+    options: ["<u>", "<bit>", "<strong>", "<em>"],
+    ans: 1
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Trong thuộc tính style của thẻ HTML, tham số (thuộc tính định dạng) nào được sử dụng để thay đổi màu sắc của chữ?",
+    options: ["color", "font-family", "font-size", "text-align"],
+    ans: 0
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Để thay đổi loại phông chữ trong một đoạn văn bản HTML (bên trong thuộc tính style), ta sử dụng thuộc tính định dạng nào?",
+    options: ["color", "font-family", "font-size", "text-align"],
+    ans: 1
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Thẻ nào được sử dụng để tạo dòng kẻ ngang trên trang web?",
+    options: ["<br>", "<hr>", "<line>", "<span>"],
+    ans: 1
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Để viết số mũ trong HTML, thẻ nào được sử dụng?",
+    options: ["<sub>", "<sup>", "<s>", "<b>"],
+    ans: 1
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Trong HTML, thẻ nào được sử dụng để in đậm văn bản?",
+    options: ["<em>", "<i>", "<strong>", "<mark>"],
+    ans: 2
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "mcq",
+    q: "Để xuống dòng trong HTML mà không tạo đoạn mới, thẻ nào được sử dụng?",
+    options: ["<div>", "<p>", "<br>", "<hr>"],
+    ans: 2
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau để định dạng tiêu đề và đoạn văn bản trong HTML:",
+    statements: [
+      "a) Thẻ <h1> đến <h6> được sử dụng để định dạng các tiêu đề từ cấp 1 đến cấp 6.",
+      "b) Thẻ <p> được sử dụng để định dạng đoạn văn bản.",
+      "c) Thẻ <span> được sử dụng để tạo các đoạn văn bản bắt đầu trên dòng mới.",
+      "d) Thẻ <div> và <span> có thể được sử dụng để chứa các nội dung khác nhau trong trang web."
+    ],
+    ans: [true, true, false, true]
+  },
+  {
+    lesson: 8, lessonTitle: "Bài 8: Định dạng văn bản", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau: Trong HTML, các thuộc tính và thẻ sau được sử dụng để định dạng phông chữ:",
+    statements: [
+      "a) HTML hỗ trợ thẻ <big> để làm chữ to hơn.",
+      "b) Thuộc tính color trong style dùng để thay đổi màu sắc của văn bản.",
+      "c) Thuộc tính font-family trong style dùng để thay đổi phông chữ của văn bản.",
+      "d) Thuộc tính font-size có thể dùng đơn vị px hoặc từ khóa như small, medium, large để chỉ định kích thước chữ."
+    ],
+    ans: [false, true, true, true]
+  },
+
+  // ================= BÀI 9 =================
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Để tạo danh sách có thứ tự, chúng ta sử dụng thẻ nào trong HTML?",
+    options: ["<ul>", "<ol>", "<dl>", "<li>"],
+    ans: 1
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Thuộc tính nào được sử dụng để xác định kiểu đánh số trong danh sách có thứ tự?",
+    options: ["start", "list-style-type", "type", "order"],
+    ans: 2
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Để tạo danh sách không có thứ tự, chúng ta sử dụng thẻ nào?",
+    options: ["<ol>", "<dl>", "<ul>", "<li>"],
+    ans: 2
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Để thay đổi kí tự đầu dòng trong danh sách không có thứ tự, chúng ta sử dụng thuộc tính nào?",
+    options: ["type", "list-style-type", "start", "bullet-type"],
+    ans: 1
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Thẻ nào được sử dụng để tạo danh sách mô tả?",
+    options: ["<ul>", "<ol>", "<dl>", "<li>"],
+    ans: 2
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Trong cấu trúc danh sách mô tả, thẻ <dt> có chức năng gì?",
+    options: ["Định nghĩa cụm từ mô tả", "Định nghĩa danh sách", "Tạo mục không có thứ tự", "Tạo mục có thứ tự"],
+    ans: 0
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Thẻ nào được sử dụng để thêm tiêu đề cho bảng trong HTML?",
+    options: ["<caption>", "<title>", "<header>", "<style>"],
+    ans: 0
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Để tạo một hàng trong bảng, chúng ta sử dụng thẻ nào?",
+    options: ["<tr>", "<td>", "<th>", "<table>"],
+    ans: 0
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Để gộp ô trong một bảng, chúng ta sử dụng thuộc tính nào?",
+    options: ["colspan và rowspan", "mergecell", "span", "cellmerge"],
+    ans: 0
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "mcq",
+    q: "Thuộc tính nào trong HTML được sử dụng để điều chỉnh kích thước của bảng?",
+    options: ["width và height", "size và length", "dimension và length", "width và size"],
+    ans: 0
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau về danh sách trong HTML:",
+    statements: [
+      "a) Thẻ <ol> được sử dụng để tạo danh sách có thứ tự.",
+      "b) Thẻ <ul> không hỗ trợ thay đổi kí tự đầu dòng.",
+      "c) Thuộc tính list-style-type được sử dụng để thay đổi kiểu kí tự đầu dòng trong danh sách không có thứ tự.",
+      "d) Thẻ <dl> được sử dụng để tạo danh sách có thứ tự."
+    ],
+    ans: [true, false, true, false]
+  },
+  {
+    lesson: 9, lessonTitle: "Bài 9: Tạo danh sách, bảng", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau về bảng trong HTML:",
+    statements: [
+      "a) Thẻ <caption> được sử dụng để thêm tiêu đề cho bảng.",
+      "b) Thuộc tính colspan được sử dụng để gộp các hàng trong bảng.",
+      "c) Thuộc tính width và height được sử dụng để điều chỉnh kích thước của bảng.",
+      "d) Thẻ <tr> được sử dụng để tạo ô trong bảng."
+    ],
+    ans: [true, false, true, false]
+  },
+
+  // ================= BÀI 10 =================
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Siêu văn bản là gì?",
+    options: [
+      "Một loại văn bản chỉ chứa văn bản thuần túy",
+      "Văn bản chứa nhiều loại dữ liệu và các liên kết tới siêu văn bản khác",
+      "Văn bản chứa hình ảnh và âm thanh",
+      "Văn bản chỉ chứa liên kết tới các trang web khác"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Đường dẫn tương đối là gì?",
+    options: [
+      "Đường dẫn chứa giao thức và tên miền đầy đủ",
+      "Đường dẫn chỉ cần cung cấp tên đường dẫn đến tài liệu trong cùng máy chủ",
+      "Đường dẫn chứa thông tin về địa chỉ IP của máy chủ",
+      "Đường dẫn chỉ cần chứa tên tệp tin"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Thẻ HTML nào được sử dụng để tạo liên kết?",
+    options: ["<link>", "<a>", "<href>", "<anchor>"],
+    ans: 1
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Để tạo liên kết tới một trang web khác trên Internet, ta sử dụng loại đường dẫn nào?",
+    options: ["Đường dẫn tuyệt đối", "Đường dẫn tương đối", "Đường dẫn ảo", "Đường dẫn nội"],
+    ans: 0
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Liên kết nội bộ là gì?",
+    options: [
+      "Liên kết tới một trang web khác trên Internet",
+      "Liên kết tới một phần khác của cùng trang web",
+      "Liên kết tới một máy chủ khác",
+      "Liên kết tới một tài liệu khác trên cùng máy chủ"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Thuộc tính HTML nào được sử dụng để tạo mã định danh cho phần tử, giúp liên kết đến vị trí cụ thể trong trang web?",
+    options: ["class", "div", "id", "section"],
+    ans: 2
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Thuộc tính nào của thẻ <a> dùng để xác định đường dẫn liên kết?",
+    options: ["src", "href", "link", "target"],
+    ans: 1
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Để mở liên kết trong một cửa sổ hoặc tab mới, ta sử dụng thuộc tính nào của thẻ <a>?",
+    options: ['target="_blank"', 'href="_blank"', 'rel="_blank"', 'window="_blank"'],
+    ans: 0
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: "Để tạo liên kết đến hình ảnh, ta cần chỉ định URL của hình ảnh vào thuộc tính nào của thẻ <a>?",
+    options: ["src", "img", "href", "alt"],
+    ans: 2
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "mcq",
+    q: 'Trong HTML, để tạo liên kết nội bộ đến một phần tử có id là "footer", cú pháp đúng là gì?',
+    options: [
+      '<a href="#footer">Go to Footer</a>',
+      '<a link="footer">Go to Footer</a>',
+      '<a id="footer">Go to Footer</a>',
+      '<a href="footer">Go to Footer</a>'
+    ],
+    ans: 0
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau về khái niệm siêu văn bản và đường dẫn tương đối:",
+    statements: [
+      "a) Siêu văn bản là văn bản chỉ chứa văn bản thuần túy và không có liên kết tới các tài liệu khác.",
+      "b) Đường dẫn tương đối trong HTML cần phải chỉ định giao thức (http:// hoặc https://) và tên miền của trang web.",
+      "c) Đường dẫn tương đối được sử dụng khi liên kết đến các tài liệu khác trên cùng trang web hoặc cùng máy chủ.",
+      "d) Thẻ <a> và thuộc tính href được sử dụng để tạo liên kết trong HTML."
+    ],
+    ans: [false, false, true, true]
+  },
+  {
+    lesson: 10, lessonTitle: "Bài 10: Tạo liên kết", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau về cách liên kết tới một trang web:",
+    statements: [
+      "a) Liên kết từ một trang web tới một trang web khác trên Internet được gọi là liên kết ngoài và sử dụng đường dẫn tương đối.",
+      "b) Liên kết trong web là liên kết trỏ tới các trang trong cùng một trang web và thường sử dụng đường dẫn tương đối.",
+      "c) Để liên kết tới một vị trí khác trong cùng trang web, chúng ta cần sử dụng một đường dẫn tuyệt đối và mã định danh của phần tử mục tiêu.",
+      'd) Thẻ <a href="#CLBTT">Theo dõi lịch hoạt động các CLB Thể thao</a> tạo liên kết đến bảng "Lịch hoạt động các CLB Thể thao" có mã định danh id="CLBTT".'
+    ],
+    ans: [false, true, false, true]
+  },
+
+  // ================= BÀI 11 =================
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Thẻ nào được sử dụng để chèn ảnh vào trang web?",
+    options: ["<img>", "<picture>", "<photo>", "<image>"],
+    ans: 0
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Thuộc tính nào của thẻ <img> là bắt buộc?",
+    options: ["alt", "src", "width", "height"],
+    ans: 1
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Để thiết lập kích thước cho ảnh trong HTML, bạn nên sử dụng thuộc tính nào?",
+    options: ["size", "dimension", "width và height", "scale"],
+    ans: 2
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Thẻ nào được sử dụng để chèn video vào trang web?",
+    options: ["<audio>", "<media>", "<video>", "<movie>"],
+    ans: 2
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Thuộc tính nào không có trong thẻ <audio>?",
+    options: ["controls", "autoplay", "poster", "src"],
+    ans: 2
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Thẻ nào được sử dụng để chèn âm thanh vào trang web?",
+    options: ["<music>", "<audio>", "<sound>", "<track>"],
+    ans: 1
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Khi chèn khung nội tuyến vào trang web, bạn nên sử dụng thẻ nào?",
+    options: ["<iframe>", "<frame>", "<embed>", "<object>"],
+    ans: 0
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Thuộc tính nào của thẻ <iframe> không đúng?",
+    options: ["src", "width", "height", "alt"],
+    ans: 3
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Để video tự động phát khi trang web được mở, bạn cần sử dụng thuộc tính nào trong thẻ <video>?",
+    options: ["controls", "poster", "autoplay", "loop"],
+    ans: 2
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "mcq",
+    q: "Khi chèn liên kết đến trang web khác vào khung nội tuyến bằng thẻ <iframe>, thuộc tính nào được sử dụng để xác định nội dung hiển thị?",
+    options: ["src", "link", "ref", "url"],
+    ans: 0
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "tf",
+    q: "Phát biểu sau đây đúng hay sai về việc chèn tệp ảnh vào trang web:",
+    statements: [
+      "a) Thẻ <img> là thẻ đôi và yêu cầu phải có thuộc tính src để chỉ đường dẫn tới tệp ảnh.",
+      "b) Thuộc tính alt trong thẻ <img> là tùy chọn và không cần thiết nếu ảnh không hiển thị.",
+      "c) Kích thước của ảnh trong thẻ <img> có thể được thiết lập bằng thuộc tính width và height, và nếu chỉ sử dụng một thuộc tính, chiều còn lại sẽ được tính toán tự động.",
+      "d) Để tránh lỗi khi ảnh trên mạng bị thay đổi, nên sử dụng đường dẫn tuyệt đối khi chèn ảnh vào trang web."
+    ],
+    ans: [false, false, true, false]
+  },
+  {
+    lesson: 11, lessonTitle: "Bài 11: Chèn tệp tin đa phương tiện và khung nội tuyến", type: "tf",
+    q: "Phát biểu sau đây đúng hay sai khi chèn âm thanh và video vào trang web:",
+    statements: [
+      "a) Thẻ <video> và <audio> có các thuộc tính cơ bản như src, width, height, và có thể sử dụng thẻ <source> để chỉ định nhiều định dạng khác nhau.",
+      "b) Thẻ <audio> hỗ trợ thuộc tính width và height để thiết lập kích thước của âm thanh khi hiển thị.",
+      "c) Thuộc tính controls trong thẻ <video> và <audio> cho phép hiển thị các thành phần điều khiển như nút phát/tạm dừng và điều chỉnh âm lượng.",
+      "d) Thẻ <iframe> có thể được sử dụng để nhúng video từ YouTube hoặc Google Maps vào trang web."
+    ],
+    ans: [true, false, true, true]
+  },
+
+  // ================= BÀI 12 =================
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Thẻ nào được sử dụng để tạo biểu mẫu trên web?",
+    options: ["<input>", "<label>", "<form>", "<select>"],
+    ans: 2
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Thuộc tính nào của thẻ <input> được sử dụng để xác định loại dữ liệu mà phần tử input chứa?",
+    options: ["id", "name", "type", "value"],
+    ans: 2
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Thẻ nào được sử dụng để nhóm các phần tử có liên quan trong biểu mẫu?",
+    options: ["<fieldset>", "<legend>", "<label>", "<select>"],
+    ans: 0
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Thẻ <label> thường được sử dụng để:",
+    options: ["Nhập dữ liệu", "Nhóm phần tử", "Định nghĩa nhãn cho phần tử input", "Hiển thị các lựa chọn"],
+    ans: 2
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Để tạo một danh sách thả xuống cho phép người dùng chọn một trong các lựa chọn, thẻ nào được sử dụng?",
+    options: ["<input>", "<label>", "<select>", "<textarea>"],
+    ans: 2
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: 'Khi sử dụng thẻ <input> với type="radio", mục đích của nó là để:',
+    options: [
+      "Cho phép chọn nhiều tùy chọn",
+      "Cho phép chọn một tùy chọn duy nhất trong một nhóm",
+      "Nhập dữ liệu dạng chữ",
+      "Nhập dữ liệu dạng số"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Để tạo một trường nhập dữ liệu cho số, thẻ <input> nên sử dụng thuộc tính nào?",
+    options: ['type="text"', 'type="number"', 'type="date"', 'type="checkbox"'],
+    ans: 1
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Thẻ nào không hỗ trợ thuộc tính width và height?",
+    options: ["<video>", "<audio>", "<img>", "<iframe>"],
+    ans: 1
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Thuộc tính nào của thẻ <input> không phải là thuộc tính chính để xác định dữ liệu nhập vào?",
+    options: ["id", "name", "type", "value"],
+    ans: 0
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "mcq",
+    q: "Để tạo một nút gửi thông tin trong biểu mẫu, thẻ <input> nên sử dụng thuộc tính nào?",
+    options: ['type="text"', 'type="submit"', 'type="button"', 'type="reset"'],
+    ans: 1
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "tf",
+    q: "Các phát biểu về biểu mẫu web sau đây đúng hay sai:",
+    statements: [
+      "a) <form> là thẻ được sử dụng để nhóm các phần tử liên quan trong biểu mẫu.",
+      'b) Thẻ <input> với type="checkbox" cho phép người dùng chọn một hoặc nhiều tùy chọn từ danh sách.',
+      "c) Thẻ <label> không cần thiết nếu thẻ <input> đã có thuộc tính id.",
+      "d) Thẻ <fieldset> được sử dụng để tạo khung bao quanh các phần tử của biểu mẫu và có thể chứa thẻ <legend> để đặt tên cho nhóm phần tử."
+    ],
+    ans: [false, true, false, true]
+  },
+  {
+    lesson: 12, lessonTitle: "Bài 12: Tạo biểu mẫu", type: "tf",
+    q: "Phát biểu về thẻ <input> và các thuộc tính của nó đúng hay sai:",
+    statements: [
+      'a) Thuộc tính type="submit" của thẻ <input> tạo một nút gửi thông tin của biểu mẫu.',
+      'b) Thẻ <input> với type="radio" cho phép chọn nhiều tùy chọn cùng một lúc.',
+      "c) Thuộc tính name của thẻ <input> xác định tên của phần tử input để gửi dữ liệu đến máy chủ.",
+      'd) Thẻ <input> với type="date" cho phép người dùng nhập dữ liệu dạng văn bản.'
+    ],
+    ans: [true, false, true, false]
+  },
+
+  // ================= BÀI 13 =================
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "CSS viết tắt của từ nào trong tiếng Anh?",
+    options: ["Cascading Style Sheets", "Cascading Script Sheets", "Color Style Sheets", "Cascading Style Systems"],
+    ans: 0
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Trong cấu trúc CSS, phần nào xác định các thẻ HTML nào sẽ được áp dụng định dạng?",
+    options: ["Vùng mô tả", "Thuộc tính", "Bộ chọn", "Giá trị"],
+    ans: 2
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Đoạn mã nào sau đây là ví dụ về CSS với nhiều quy định trong vùng mô tả?",
+    options: [
+      "h1 {color: red;}",
+      "p {text-indent: 15px; color: blue;}",
+      "div {background: yellow;}",
+      "a {font-size: 14px;}"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Cách nào không phải là một cách thiết lập CSS?",
+    options: ["CSS trong", "CSS ngoài", "CSS nội tuyến", "CSS tích hợp"],
+    ans: 3
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Để kết nối tệp CSS với tệp HTML, bạn có thể sử dụng thẻ nào trong phần <head>?",
+    options: ["<script>", "<style>", "<link>", "<import>"],
+    ans: 2
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Cấu trúc của một mẫu định dạng CSS đơn giản nhất bao gồm phần nào?",
+    options: ["Chỉ bộ chọn", "Chỉ vùng mô tả", "Bộ chọn và vùng mô tả", "Bộ chọn, vùng mô tả và thuộc tính"],
+    ans: 2
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Cách nào cho phép định dạng CSS trực tiếp trong các phần tử HTML?",
+    options: ["CSS trong", "CSS ngoài", "CSS nội tuyến", "CSS liên kết"],
+    ans: 2
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Nếu bạn muốn định dạng tất cả các thẻ <h1>, <h2>, và <h3> cùng một lúc, bạn nên viết CSS như thế nào?",
+    options: [
+      "h1 h2 h3 {color: red;}",
+      "h1, h2, h3 {color: red;}",
+      "h1 h2, h3 {color: red;}",
+      "h1 h2. h3 {color: red;}"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Mẫu định dạng nào dưới đây là CSS nội tuyến?",
+    options: [
+      "<style> p {color: green;} </style>",
+      '<link rel="stylesheet" href="styles.css">',
+      '<p style="color: green;">Text</p>',
+      "h1 {color: green;}"
+    ],
+    ans: 2
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "mcq",
+    q: "Tại sao việc sử dụng CSS có lợi hơn việc định dạng HTML trực tiếp?",
+    options: [
+      "CSS không cần phải viết mã",
+      "CSS giúp tách nội dung và định dạng, giảm công việc và tăng tính đồng nhất",
+      "CSS làm cho trang web không cần thiết phải định dạng",
+      "CSS không hỗ trợ đa dạng kiểu định dạng"
+    ],
+    ans: 1
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau:",
+    statements: [
+      'a) CSS là viết tắt của "Cascading Style Sheets", là một ngôn ngữ độc lập với HTML để thiết lập các mẫu định dạng cho trang web.',
+      "b) Cấu trúc tổng quát của một mẫu định dạng CSS bao gồm bộ chọn và vùng mô tả, với vùng mô tả chứa ít nhất một quy định.",
+      "c) CSS chỉ có thể được thiết lập qua tệp CSS ngoài, không thể được sử dụng nội tuyến trong các thẻ HTML.",
+      "d) Một tệp CSS có thể được áp dụng cho nhiều trang web, giúp đồng bộ hóa định dạng và tiết kiệm thời gian chỉnh sửa."
+    ],
+    ans: [true, true, false, true]
+  },
+  {
+    lesson: 13, lessonTitle: "Bài 13: Khái niệm, vai trò của CSS", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau:",
+    statements: [
+      "a) CSS nội tuyến là cách thiết lập CSS trực tiếp trong thẻ HTML bằng thuộc tính style.",
+      "b) Để kết nối tệp CSS ngoài với tệp HTML, bạn có thể sử dụng thẻ <link> hoặc lệnh @import.",
+      "c) Cấu trúc CSS đơn giản nhất chỉ bao gồm bộ chọn mà không cần vùng mô tả.",
+      "d) CSS trong là cách đưa toàn bộ mẫu định dạng vào bên trong thẻ <style> và đặt trong phần <head> của tệp HTML."
+    ],
+    ans: [true, true, false, true]
+  },
+
+  // ================= BÀI 14 =================
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Loại phông chữ nào trong CSS có các kí tự đều có chiều rộng bằng nhau (thường dùng để hiển thị mã nguồn chương trình)?",
+    options: ["Monospace.", "Fantasy.", "Sans-serif.", "Cursive."],
+    ans: 0
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Phương án nào sau đây là đơn vị đo tương đối?",
+    options: ["pt.", "in.", "ex.", "px."],
+    ans: 2
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Kí hiệu nào cho biết một mẫu định dạng cùng với thuộc tính tương ứng sẽ được ưu tiên cao nhất mà không phụ thuộc vào vị trí của mẫu trong CSS?",
+    options: ["*.", "important!.", "!important.", "important."],
+    ans: 2
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Thuộc tính font-weight không nhận giá trị nào sau đây?",
+    options: ["bold.", "800.", "normal.", "1000."],
+    ans: 3
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Phát biểu nào sau đây sai?",
+    options: [
+      "Các mẫu định dạng văn bản cơ bản bao gồm các thuộc tính liên quan đến phông chữ, màu chữ và định dạng dòng văn bản.",
+      "CSS mặc định coi chiều cao dòng văn bản = 2px.",
+      "Thuộc tính text-decoration thay thế và mở rộng cho thẻ u của HTML.",
+      "Đường cơ sở là đường ngang mà các chữ cái đứng thẳng trên nó."
+    ],
+    ans: 1
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Mẫu định dạng CSS: p {text-align: justify;} nghĩa là gì?",
+    options: [
+      "Thiết lập khoảng cách đều nhau giữa các dòng văn bản.",
+      "Đưa đoạn văn bản ra giữa trang.",
+      "Căn lề đều hai bên cho đoạn văn bản.",
+      "Thiết lập tính chất trang trí dòng văn bản."
+    ],
+    ans: 2
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Để thiết lập kiểu chữ nghiêng của văn bản, em sử dụng thuộc tính CSS nào?",
+    options: ["font-size.", "font-weight.", "font-style.", "font-family."],
+    ans: 2
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Mẫu CSS thiết lập cho toàn bộ các phần tử p có cỡ chữ bằng 2 lần cỡ chữ của phần tử gốc HTML của tệp HTML là:",
+    options: [
+      "p {font-size: 2em;}.",
+      "p {font-size: 2rem;}.",
+      "p {font-size: 2ex;}.",
+      "p {font-size: 2cm;}."
+    ],
+    ans: 1
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Mẫu CSS thiết lập chiều cao dòng văn bản bằng 1,5 lần chiều cao dòng hiện thời là:",
+    options: [
+      "p {line-height: 1.5em;}.",
+      "p {line-height: 1.5rem;}.",
+      "p {line-height: 1.5;}.",
+      "p {line-height: 1.5in;}."
+    ],
+    ans: 2
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "mcq",
+    q: "Mẫu CSS định dạng dòng đầu tiên của đoạn văn bản thụt vào bằng 3 kí tự là:",
+    options: [
+      "p {text-align: 3ex;}.",
+      "p {text-align: 3em;}.",
+      "p {text-indent: 3em;}.",
+      "p {text-indent: 3pt;}."
+    ],
+    ans: 2
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau:",
+    statements: [
+      "a) Thuộc tính font-weight: bold sẽ làm cho tất cả các chữ cái trong một từ trở nên đậm.",
+      "b) Thuộc tính text-decoration: underline sẽ gạch chân tất cả các chữ cái trong một từ.",
+      "c) Để tạo khoảng cách giữa các dòng văn bản, bạn sử dụng thuộc tính height.",
+      "d) CSS không thể sử dụng để tạo các hiệu ứng bóng đổ cho văn bản."
+    ],
+    ans: [true, true, false, false]
+  },
+  {
+    lesson: 14, lessonTitle: "Bài 14: Định dạng văn bản bằng CSS", type: "tf",
+    q: "Xác định tính đúng sai của các phát biểu sau:",
+    statements: [
+      "a) Để căn chỉnh văn bản vào giữa một phần tử, bạn sử dụng thuộc tính text-align: center.",
+      "b) CSS không thể làm việc với các hình ảnh trên trang web.",
+      "c) CSS không thể tạo ra các kiểu font chữ tùy chỉnh.",
+      "d) CSS Preprocessor (như Sass, Less) không có tác dụng với định dạng văn bản."
+    ],
+    ans: [true, false, false, false]
+  }
+];
+
+// Escape HTML tags inside text so tags like <h1> display cleanly
+function escapeHTML(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function formatCodeTags(str) {
+  let escaped = escapeHTML(str);
+  return escaped.replace(/(&lt;[^&]+&gt;)/g, "<code>$1</code>");
+}
+
+let currentFilter = "all";
+let currentQuestions = [];
+let userAnswers = {}; // key: qIndex in currentQuestions, val: number (mcq) or array of 4 booleans (tf)
+let isSubmitted = false;
+
+const quizContainer = document.getElementById("quizContainer");
+const lessonTabs = document.getElementById("lessonTabs");
+const instantCheckEl = document.getElementById("instantCheck");
+const scoreBanner = document.getElementById("scoreBanner");
+const scoreText = document.getElementById("scoreText");
+const scoreDetail = document.getElementById("scoreDetail");
+
+function loadQuestions(filter, shuffle = false) {
+  currentFilter = filter;
+  userAnswers = {};
+  isSubmitted = false;
+  scoreBanner.classList.remove("show");
+
+  let list = [];
+  if (filter === "all") {
+    list = QUIZ_DATA.map((item, idx) => ({ ...item, origId: idx }));
+  } else if (filter === "exam") {
+    // Ma trận đề thi thử: 10 câu MCQ + 4 câu Đúng/Sai ngẫu nhiên trải đều Bài 8-14
+    const mcqs = QUIZ_DATA.filter(q => q.type === "mcq").sort(() => Math.random() - 0.5).slice(0, 10);
+    const tfs = QUIZ_DATA.filter(q => q.type === "tf").sort(() => Math.random() - 0.5).slice(0, 4);
+    list = [...mcqs, ...tfs].map((item, idx) => ({ ...item, origId: idx }));
+  } else {
+    const lessonNum = parseInt(filter, 10);
+    list = QUIZ_DATA.filter(q => q.lesson === lessonNum).map((item, idx) => ({ ...item, origId: idx }));
+  }
+
+  if (shuffle && filter !== "exam") {
+    const mcqs = list.filter(q => q.type === "mcq").sort(() => Math.random() - 0.5);
+    const tfs = list.filter(q => q.type === "tf").sort(() => Math.random() - 0.5);
+    list = [...mcqs, ...tfs];
+  }
+
+  currentQuestions = list;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  quizContainer.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  let mcqCount = 0;
+  let tfCount = 0;
+  let lastPart = "";
+
+  currentQuestions.forEach((item, index) => {
+    const partLabel = item.type === "mcq"
+      ? "PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN"
+      : "PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI";
+
+    if (currentFilter !== "all" && partLabel !== lastPart) {
+      const sec = document.createElement("div");
+      sec.className = "section-title";
+      sec.textContent = partLabel;
+      quizContainer.appendChild(sec);
+      lastPart = partLabel;
+    }
+
+    const card = document.createElement("div");
+    card.className = "question-card";
+    card.id = `q-card-${index}`;
+
+    let qLabel = "";
+    if (item.type === "mcq") {
+      mcqCount++;
+      qLabel = `Câu ${mcqCount}`;
+    } else {
+      tfCount++;
+      qLabel = `Câu Đ/S ${tfCount}`;
+    }
+
+    const header = document.createElement("div");
+    header.className = "q-header";
+    header.innerHTML = `
+      <div class="q-text"><span style="color:var(--primary);">${qLabel}:</span> ${formatCodeTags(item.q)}</div>
+      <span class="q-badge">Bài ${item.lesson}</span>
+    `;
+    card.appendChild(header);
+
+    if (item.type === "mcq") {
+      const optList = document.createElement("div");
+      optList.className = "options-list";
+
+      item.options.forEach((optText, oIdx) => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+        label.id = `opt-${index}-${oIdx}`;
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `q-${index}`;
+        radio.value = oIdx;
+
+        radio.addEventListener("change", () => handleMcqSelect(index, oIdx));
+
+        const span = document.createElement("span");
+        span.innerHTML = `<strong>${letters[oIdx]}.</strong> ${formatCodeTags(optText)}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optList.appendChild(label);
+      });
+
+      card.appendChild(optList);
+    } else {
+      userAnswers[index] = [null, null, null, null];
+      const table = document.createElement("table");
+      table.className = "tf-table";
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>Nội dung phát biểu</th>
+            <th class="tf-cell-center">Đúng</th>
+            <th class="tf-cell-center">Sai</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      const tbody = table.querySelector("tbody");
+
+      item.statements.forEach((stmt, sIdx) => {
+        const tr = document.createElement("tr");
+        tr.className = "tf-row";
+        tr.id = `tf-row-${index}-${sIdx}`;
+
+        const tdText = document.createElement("td");
+        tdText.innerHTML = formatCodeTags(stmt);
+
+        const tdTrue = document.createElement("td");
+        tdTrue.className = "tf-cell-center";
+        const rTrue = document.createElement("input");
+        rTrue.type = "radio";
+        rTrue.className = "tf-radio";
+        rTrue.name = `tf-${index}-${sIdx}`;
+        rTrue.addEventListener("change", () => handleTfSelect(index, sIdx, true));
+        tdTrue.appendChild(rTrue);
+
+        const tdFalse = document.createElement("td");
+        tdFalse.className = "tf-cell-center";
+        const rFalse = document.createElement("input");
+        rFalse.type = "radio";
+        rFalse.className = "tf-radio";
+        rFalse.name = `tf-${index}-${sIdx}`;
+        rFalse.addEventListener("change", () => handleTfSelect(index, sIdx, false));
+        tdFalse.appendChild(rFalse);
+
+        tr.appendChild(tdText);
+        tr.appendChild(tdTrue);
+        tr.appendChild(tdFalse);
+        tbody.appendChild(tr);
+      });
+
+      card.appendChild(table);
+    }
+
+    const fb = document.createElement("div");
+    fb.id = `fb-${index}`;
+    card.appendChild(fb);
+
+    quizContainer.appendChild(card);
+  });
+}
+
+function handleMcqSelect(qIndex, optIndex) {
+  if (isSubmitted) return;
+  userAnswers[qIndex] = optIndex;
+
+  const item = currentQuestions[qIndex];
+  item.options.forEach((_, idx) => {
+    const el = document.getElementById(`opt-${qIndex}-${idx}`);
+    el.classList.remove("selected", "correct", "wrong");
+    if (idx === optIndex) el.classList.add("selected");
+  });
+
+  if (instantCheckEl.checked) {
+    evaluateMcq(qIndex);
+  }
+}
+
+function evaluateMcq(qIndex) {
+  const item = currentQuestions[qIndex];
+  const chosen = userAnswers[qIndex];
+  const fb = document.getElementById(`fb-${qIndex}`);
+  const letters = ["A", "B", "C", "D"];
+
+  item.options.forEach((_, idx) => {
+    const el = document.getElementById(`opt-${qIndex}-${idx}`);
+    el.classList.remove("selected", "correct", "wrong");
+    if (idx === item.ans) {
+      el.classList.add("correct");
+    } else if (idx === chosen && chosen !== item.ans) {
+      el.classList.add("wrong");
+    }
+  });
+
+  if (chosen === item.ans) {
+    fb.innerHTML = `<span class="feedback-tag ok">✔ Chính xác!</span>`;
+  } else if (chosen !== undefined) {
+    fb.innerHTML = `<span class="feedback-tag err">✘ Chưa đúng. Đáp án đúng là ${letters[item.ans]}.</span>`;
+  } else {
+    fb.innerHTML = `<span class="feedback-tag err">⚠ Chưa chọn đáp án. Đáp án đúng là ${letters[item.ans]}.</span>`;
+  }
+}
+
+function handleTfSelect(qIndex, sIdx, val) {
+  if (isSubmitted) return;
+  userAnswers[qIndex][sIdx] = val;
+
+  if (instantCheckEl.checked) {
+    evaluateTfRow(qIndex, sIdx);
+  }
+}
+
+function evaluateTfRow(qIndex, sIdx) {
+  const item = currentQuestions[qIndex];
+  const chosen = userAnswers[qIndex][sIdx];
+  const correctVal = item.ans[sIdx];
+  const row = document.getElementById(`tf-row-${qIndex}-${sIdx}`);
+
+  row.classList.remove("correct-row", "wrong-row");
+  if (chosen === null) return;
+  if (chosen === correctVal) {
+    row.classList.add("correct-row");
+  } else {
+    row.classList.add("wrong-row");
+  }
+}
+
+function submitAll() {
+  isSubmitted = true;
+  let totalPoints = 0;
+  let maxPoints = 0;
+  let mcqRight = 0;
+  let mcqTotal = 0;
+  let tfSubRight = 0;
+  let tfSubTotal = 0;
+
+  currentQuestions.forEach((item, index) => {
+    if (item.type === "mcq") {
+      mcqTotal++;
+      maxPoints += 0.25;
+      evaluateMcq(index);
+      if (userAnswers[index] === item.ans) {
+        mcqRight++;
+        totalPoints += 0.25;
+      }
+    } else {
+      let subCorrect = 0;
+      item.ans.forEach((ansVal, sIdx) => {
+        tfSubTotal++;
+        const chosen = userAnswers[index] ? userAnswers[index][sIdx] : null;
+        evaluateTfRow(index, sIdx);
+        if (chosen === ansVal) {
+          subCorrect++;
+          tfSubRight++;
+        } else {
+          const row = document.getElementById(`tf-row-${index}-${sIdx}`);
+          row.classList.add("wrong-row");
+        }
+      });
+
+      // Thang điểm chuẩn Bộ GD&ĐT cho câu Đúng/Sai (tối đa 1.0 điểm/câu)
+      maxPoints += 1.0;
+      let pts = 0;
+      if (subCorrect === 1) pts = 0.1;
+      else if (subCorrect === 2) pts = 0.25;
+      else if (subCorrect === 3) pts = 0.5;
+      else if (subCorrect === 4) pts = 1.0;
+      totalPoints += pts;
+
+      const fb = document.getElementById(`fb-${index}`);
+      const ansStr = item.ans.map(v => v ? "Đ" : "S").join(" - ");
+      fb.innerHTML = `<span class="feedback-tag ${subCorrect === 4 ? 'ok' : 'err'}">Đúng ${subCorrect}/4 ý (+${pts.toFixed(2)}đ) | Đáp án chuẩn: ${ansStr}</span>`;
+    }
+  });
+
+  // Disable inputs after submit
+  document.querySelectorAll("input[type='radio']").forEach(r => r.disabled = true);
+
+  scoreBanner.classList.add("show");
+  const scale10 = maxPoints > 0 ? ((totalPoints / maxPoints) * 10).toFixed(2) : "0.00";
+  scoreText.textContent = `Kết quả: ${scale10} / 10 điểm (${totalPoints.toFixed(2)} / ${maxPoints.toFixed(2)}đ)`;
+  scoreDetail.textContent = `Trắc nghiệm nhiều lựa chọn: ${mcqRight}/${mcqTotal} câu | Trắc nghiệm Đúng/Sai: ${tfSubRight}/${tfSubTotal} ý`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Event Listeners
+lessonTabs.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("tab-btn")) return;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  loadQuestions(e.target.dataset.lesson, false);
+});
+
+document.getElementById("btnShuffle").addEventListener("click", () => {
+  loadQuestions(currentFilter, true);
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  loadQuestions(currentFilter, false);
+});
+
+document.getElementById("btnResetBottom").addEventListener("click", () => {
+  loadQuestions(currentFilter, false);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("btnSubmit").addEventListener("click", submitAll);
+document.getElementById("btnSubmitBottom").addEventListener("click", submitAll);
+
+// Init
+loadQuestions("all", false);
+</script>
+</body>
+</html>
